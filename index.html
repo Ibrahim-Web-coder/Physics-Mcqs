@@ -1,0 +1,1546 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Physics Grade IX MCQs - FBISE</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-primary: #0a0a1a;
+            --bg-secondary: #111128;
+            --bg-card: #161636;
+            --bg-card-hover: #1a1a42;
+            --bg-option: #1c1c40;
+            --bg-option-hover: #252560;
+            --border: #2a2a5a;
+            --border-light: #3a3a7a;
+            --text: #e8e8f0;
+            --text-secondary: #9090b8;
+            --text-muted: #6868a0;
+            --primary: #7c5cff;
+            --primary-glow: rgba(124, 92, 255, 0.3);
+            --primary-soft: rgba(124, 92, 255, 0.1);
+            --success: #00e676;
+            --success-glow: rgba(0, 230, 118, 0.3);
+            --success-soft: rgba(0, 230, 118, 0.08);
+            --success-dark: #003d20;
+            --error: #ff4757;
+            --error-glow: rgba(255, 71, 87, 0.3);
+            --error-soft: rgba(255, 71, 87, 0.08);
+            --error-dark: #3d000a;
+            --gold: #ffd700;
+            --gold-glow: rgba(255, 215, 0, 0.4);
+            --cyan: #00d4ff;
+            --magenta: #ff00d4;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Animated Background */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(ellipse at 20% 20%, rgba(124, 92, 255, 0.08) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 80%, rgba(0, 212, 255, 0.06) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 50%, rgba(255, 0, 212, 0.04) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Particle Canvas */
+        #particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Confetti Canvas */
+        #confetti {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9999;
+        }
+
+        /* Header */
+        .header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(10, 10, 26, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+            padding: 20px;
+            text-align: center;
+        }
+
+        .header::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--primary), var(--cyan), var(--magenta), transparent);
+            animation: headerGlow 4s linear infinite;
+        }
+
+        @keyframes headerGlow {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; }
+        }
+
+        .header h1 {
+            font-size: 1.6rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, #7c5cff, #00d4ff, #ff00d4);
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradientShift 3s ease infinite;
+            margin-bottom: 4px;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .header p {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            font-weight: 400;
+        }
+
+        .stats-bar {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 14px;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            padding: 7px 16px;
+            border-radius: 25px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            transition: all 0.3s ease;
+        }
+
+        .stat-item span {
+            font-weight: 800;
+            color: var(--text);
+        }
+
+        .stat-item:nth-child(1) span { color: var(--success); }
+        .stat-item:nth-child(2) span { color: var(--error); }
+        .stat-item:nth-child(3) span { color: var(--cyan); }
+        .stat-item:nth-child(4) span { color: var(--gold); }
+
+        /* Container */
+        .container {
+            max-width: 820px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Domain Navigation */
+        .domain-nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 20px;
+            justify-content: center;
+            padding: 16px;
+            background: var(--bg-card);
+            border-radius: 18px;
+            border: 1px solid var(--border);
+        }
+
+        .domain-btn {
+            padding: 8px 16px;
+            border: 1px solid var(--border);
+            background: var(--bg-option);
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            transition: all 0.3s ease;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .domain-btn:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+            background: var(--primary-soft);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px var(--primary-glow);
+        }
+
+        .domain-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+            box-shadow: 0 4px 20px var(--primary-glow);
+        }
+
+        /* Controls */
+        .controls {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .control-btn {
+            padding: 11px 22px;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 0.82rem;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-card);
+            color: var(--text);
+        }
+
+        .control-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn-reset {
+            border-color: var(--error);
+            color: var(--error);
+        }
+        .btn-reset:hover {
+            background: var(--error-soft);
+            box-shadow: 0 4px 15px var(--error-glow);
+        }
+
+        .btn-score {
+            border-color: var(--gold);
+            color: var(--gold);
+        }
+        .btn-score:hover {
+            background: rgba(255,215,0,0.08);
+            box-shadow: 0 4px 15px var(--gold-glow);
+        }
+
+        .btn-next {
+            border-color: var(--cyan);
+            color: var(--cyan);
+        }
+        .btn-next:hover {
+            background: rgba(0,212,255,0.08);
+            box-shadow: 0 4px 15px rgba(0,212,255,0.3);
+        }
+
+        /* Progress */
+        .progress-container {
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 18px;
+            margin-bottom: 20px;
+            border: 1px solid var(--border);
+        }
+
+        .progress-bar-bg {
+            width: 100%;
+            height: 10px;
+            background: var(--bg-option);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--cyan));
+            border-radius: 10px;
+            transition: width 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+            position: relative;
+        }
+
+        .progress-bar-fill::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            animation: shimmer 2s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        .progress-text {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 8px;
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        /* Question Card */
+        .question-card {
+            background: var(--bg-card);
+            border-radius: 20px;
+            padding: 28px;
+            margin-bottom: 16px;
+            border: 1px solid var(--border);
+            transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .question-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary), var(--cyan));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .question-card:hover::before {
+            opacity: 1;
+        }
+
+        .question-card:hover {
+            border-color: var(--border-light);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+        }
+
+        /* Correct Card Animation */
+        .question-card.correct {
+            border-color: var(--success);
+            background: linear-gradient(135deg, rgba(0,230,118,0.05), var(--bg-card));
+            animation: correctPulse 0.6s ease;
+        }
+
+        .question-card.correct::before {
+            opacity: 1;
+            background: linear-gradient(90deg, var(--success), #00ff88, var(--success));
+            animation: correctGlow 2s ease infinite;
+        }
+
+        @keyframes correctPulse {
+            0% { transform: scale(1); }
+            25% { transform: scale(1.01); box-shadow: 0 0 40px var(--success-glow); }
+            50% { transform: scale(1); }
+            75% { transform: scale(1.005); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes correctGlow {
+            0%, 100% { opacity: 0.6; }
+            50% { opacity: 1; }
+        }
+
+        /* Wrong Card Animation */
+        .question-card.wrong {
+            border-color: var(--error);
+            background: linear-gradient(135deg, rgba(255,71,87,0.05), var(--bg-card));
+            animation: wrongShake 0.5s ease;
+        }
+
+        .question-card.wrong::before {
+            opacity: 1;
+            background: linear-gradient(90deg, var(--error), #ff6b81, var(--error));
+        }
+
+        @keyframes wrongShake {
+            0%, 100% { transform: translateX(0); }
+            15% { transform: translateX(-8px); }
+            30% { transform: translateX(8px); }
+            45% { transform: translateX(-5px); }
+            60% { transform: translateX(5px); }
+            75% { transform: translateX(-2px); }
+            90% { transform: translateX(2px); }
+        }
+
+        /* Question Header */
+        .q-header {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            margin-bottom: 18px;
+        }
+
+        .q-number {
+            background: linear-gradient(135deg, var(--primary), #5a3fd6);
+            color: white;
+            width: 44px;
+            height: 44px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 0.82rem;
+            flex-shrink: 0;
+            box-shadow: 0 4px 12px var(--primary-glow);
+        }
+
+        .q-domain-tag {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 15px;
+            font-size: 0.65rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            margin-bottom: 6px;
+        }
+
+        .tag-measurements { background: rgba(0,136,255,0.15); color: #4da6ff; border: 1px solid rgba(0,136,255,0.3); }
+        .tag-kinematics { background: rgba(255,0,212,0.12); color: #ff66e0; border: 1px solid rgba(255,0,212,0.3); }
+        .tag-dynamics { background: rgba(0,230,118,0.12); color: #33ff99; border: 1px solid rgba(0,230,118,0.3); }
+        .tag-pressure { background: rgba(255,165,0,0.12); color: #ffb84d; border: 1px solid rgba(255,165,0,0.3); }
+        .tag-heat { background: rgba(255,71,87,0.12); color: #ff7986; border: 1px solid rgba(255,71,87,0.3); }
+        .tag-electricity { background: rgba(0,212,255,0.12); color: #4de0ff; border: 1px solid rgba(0,212,255,0.3); }
+        .tag-modern { background: rgba(157,0,255,0.12); color: #b84dff; border: 1px solid rgba(157,0,255,0.3); }
+        .tag-nature { background: rgba(0,255,136,0.12); color: #4dff99; border: 1px solid rgba(0,255,136,0.3); }
+
+        .q-text {
+            font-size: 0.98rem;
+            font-weight: 600;
+            line-height: 1.65;
+            color: var(--text);
+        }
+
+        /* Options */
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 5px;
+        }
+
+        .option-btn {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 14px 18px;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            background: var(--bg-option);
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+            font-size: 0.9rem;
+            text-align: left;
+            color: var(--text);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .option-btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: var(--primary-soft);
+            transform: translate(-50%, -50%);
+            transition: width 0.5s, height 0.5s;
+        }
+
+        .option-btn:hover:not(.disabled)::before {
+            width: 400px;
+            height: 400px;
+        }
+
+        .option-btn:hover:not(.disabled) {
+            border-color: var(--primary);
+            transform: translateX(6px);
+            box-shadow: 0 4px 15px rgba(124,92,255,0.15);
+        }
+
+        .option-btn .option-letter {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.85rem;
+            background: var(--bg-secondary);
+            color: var(--text-secondary);
+            flex-shrink: 0;
+            transition: all 0.3s ease;
+            position: relative;
+            z-index: 1;
+            border: 1px solid var(--border);
+        }
+
+        .option-btn .option-text {
+            position: relative;
+            z-index: 1;
+        }
+
+        .option-btn:hover:not(.disabled) .option-letter {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+            box-shadow: 0 0 15px var(--primary-glow);
+        }
+
+        /* Correct Option */
+        .option-btn.correct-option {
+            border-color: var(--success) !important;
+            background: rgba(0, 230, 118, 0.1) !important;
+            animation: optionCorrect 0.5s ease;
+        }
+
+        .option-btn.correct-option .option-letter {
+            background: var(--success) !important;
+            color: #000 !important;
+            border-color: var(--success) !important;
+            box-shadow: 0 0 20px var(--success-glow) !important;
+            animation: letterPop 0.4s ease;
+        }
+
+        @keyframes optionCorrect {
+            0% { transform: scale(1); }
+            30% { transform: scale(1.03); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes letterPop {
+            0% { transform: scale(1); }
+            40% { transform: scale(1.3) rotate(5deg); }
+            70% { transform: scale(0.9); }
+            100% { transform: scale(1) rotate(0deg); }
+        }
+
+        /* Wrong Option */
+        .option-btn.wrong-option {
+            border-color: var(--error) !important;
+            background: rgba(255, 71, 87, 0.1) !important;
+            animation: optionWrong 0.5s ease;
+        }
+
+        .option-btn.wrong-option .option-letter {
+            background: var(--error) !important;
+            color: white !important;
+            border-color: var(--error) !important;
+            box-shadow: 0 0 20px var(--error-glow) !important;
+        }
+
+        @keyframes optionWrong {
+            0%, 100% { transform: translateX(0); }
+            20% { transform: translateX(-4px); }
+            40% { transform: translateX(4px); }
+            60% { transform: translateX(-2px); }
+            80% { transform: translateX(2px); }
+        }
+
+        .option-btn.disabled {
+            cursor: default;
+            pointer-events: none;
+        }
+
+        /* Result Box */
+        .result-box {
+            margin-top: 18px;
+            padding: 20px;
+            border-radius: 16px;
+            font-size: 0.88rem;
+            line-height: 1.8;
+            animation: resultSlide 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        @keyframes resultSlide {
+            from { opacity: 0; transform: translateY(-15px) scale(0.97); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .result-box.correct-result {
+            background: linear-gradient(135deg, rgba(0,230,118,0.08), rgba(0,230,118,0.02));
+            border: 1px solid rgba(0,230,118,0.2);
+        }
+
+        .result-box.correct-result::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--success), transparent);
+        }
+
+        .result-box.wrong-result {
+            background: linear-gradient(135deg, rgba(255,71,87,0.08), rgba(255,71,87,0.02));
+            border: 1px solid rgba(255,71,87,0.2);
+        }
+
+        .result-box.wrong-result::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--error), transparent);
+        }
+
+        .result-icon-big {
+            font-size: 2rem;
+            display: block;
+            margin-bottom: 8px;
+            animation: iconBounce 0.6s ease;
+        }
+
+        @keyframes iconBounce {
+            0% { transform: scale(0); }
+            50% { transform: scale(1.3); }
+            70% { transform: scale(0.9); }
+            100% { transform: scale(1); }
+        }
+
+        .result-title {
+            font-weight: 800;
+            font-size: 1.05rem;
+            margin-bottom: 10px;
+        }
+
+        .result-title.correct-title {
+            color: var(--success);
+        }
+
+        .result-title.wrong-title {
+            color: var(--error);
+        }
+
+        .solution-text {
+            color: var(--text-secondary);
+            font-weight: 400;
+            font-size: 0.87rem;
+        }
+
+        .solution-text strong {
+            color: var(--cyan);
+        }
+
+        /* Streak Counter */
+        .streak-popup {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            z-index: 10000;
+            font-size: 3rem;
+            font-weight: 900;
+            pointer-events: none;
+            opacity: 0;
+            text-shadow: 0 0 40px var(--gold-glow);
+        }
+
+        .streak-popup.show {
+            animation: streakPop 1.2s ease forwards;
+        }
+
+        @keyframes streakPop {
+            0% { transform: translate(-50%, -50%) scale(0); opacity: 0; }
+            20% { transform: translate(-50%, -50%) scale(1.3); opacity: 1; }
+            40% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+            100% { transform: translate(-50%, -80%) scale(0.5); opacity: 0; }
+        }
+
+        /* Score Modal */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.75);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-overlay.show {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 28px;
+            padding: 40px;
+            max-width: 440px;
+            width: 90%;
+            text-align: center;
+            animation: modalPop 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .modal-content::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary), var(--cyan), var(--magenta));
+        }
+
+        @keyframes modalPop {
+            from { opacity: 0; transform: scale(0.8) translateY(30px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        .modal-emoji {
+            font-size: 4.5rem;
+            margin-bottom: 12px;
+            animation: iconBounce 0.6s ease;
+        }
+
+        .modal-score {
+            font-size: 3.5rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--primary), var(--cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .modal-label {
+            font-size: 1rem;
+            color: var(--text-secondary);
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .modal-bar-bg {
+            width: 100%;
+            height: 8px;
+            background: var(--bg-option);
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 15px 0 25px;
+        }
+
+        .modal-bar-fill {
+            height: 100%;
+            border-radius: 10px;
+            transition: width 1s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .modal-close {
+            padding: 13px 36px;
+            background: linear-gradient(135deg, var(--primary), #5a3fd6);
+            color: white;
+            border: none;
+            border-radius: 14px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 1rem;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px var(--primary-glow);
+        }
+
+        .modal-close:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px var(--primary-glow);
+        }
+
+        /* Floating particles on correct answer */
+        .sparkle {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            pointer-events: none;
+            animation: sparkleFloat 1s ease forwards;
+        }
+
+        @keyframes sparkleFloat {
+            0% { opacity: 1; transform: translate(0, 0) scale(1); }
+            100% { opacity: 0; transform: translate(var(--tx), var(--ty)) scale(0); }
+        }
+
+        /* Back to top */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 48px;
+            height: 48px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            color: var(--primary);
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.4rem;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 50;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+
+        .back-to-top.visible {
+            display: flex;
+        }
+
+        .back-to-top:hover {
+            transform: scale(1.1) translateY(-3px);
+            border-color: var(--primary);
+            box-shadow: 0 4px 20px var(--primary-glow);
+        }
+
+        .filter-info {
+            text-align: center;
+            padding: 8px;
+            color: var(--text-muted);
+            font-size: 0.82rem;
+            font-weight: 500;
+        }
+
+        /* XP popup */
+        .xp-popup {
+            position: fixed;
+            z-index: 9998;
+            font-size: 1.4rem;
+            font-weight: 900;
+            color: var(--gold);
+            pointer-events: none;
+            text-shadow: 0 0 20px var(--gold-glow);
+            animation: xpFloat 1.5s ease forwards;
+        }
+
+        @keyframes xpFloat {
+            0% { opacity: 1; transform: translateY(0) scale(1); }
+            100% { opacity: 0; transform: translateY(-80px) scale(1.3); }
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-primary);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--border);
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--primary);
+        }
+
+        @media (max-width: 600px) {
+            .header h1 { font-size: 1.2rem; }
+            .header { padding: 16px 12px; }
+            .container { padding: 10px; }
+            .question-card { padding: 20px 16px; }
+            .stats-bar { gap: 6px; }
+            .stat-item { padding: 5px 10px; font-size: 0.72rem; }
+            .domain-btn { padding: 6px 10px; font-size: 0.68rem; }
+            .q-text { font-size: 0.9rem; }
+            .option-btn { padding: 12px 14px; font-size: 0.84rem; }
+            .controls { gap: 6px; }
+            .control-btn { padding: 9px 14px; font-size: 0.76rem; }
+        }
+    </style>
+</head>
+<body>
+
+<canvas id="particles"></canvas>
+<canvas id="confetti"></canvas>
+
+<div id="streakPopup" class="streak-popup"></div>
+
+<div class="header">
+    <h1>⚛️ Physics Grade IX MCQs</h1>
+    <p>SSC-I — FBISE Curriculum 2022-23 — 200 Questions</p>
+    <div class="stats-bar">
+        <div class="stat-item">✅ Correct: <span id="correctCount">0</span></div>
+        <div class="stat-item">❌ Wrong: <span id="wrongCount">0</span></div>
+        <div class="stat-item">📝 Attempted: <span id="attemptedCount">0</span>/200</div>
+        <div class="stat-item">🔥 Score: <span id="scorePercent">0</span>%</div>
+    </div>
+</div>
+
+<div class="container">
+    <div class="domain-nav" id="domainNav">
+        <button class="domain-btn active" onclick="filterDomain('all', this)">All (200)</button>
+        <button class="domain-btn" onclick="filterDomain('A', this)">Measurements</button>
+        <button class="domain-btn" onclick="filterDomain('B1', this)">Kinematics</button>
+        <button class="domain-btn" onclick="filterDomain('B2', this)">Dynamics</button>
+        <button class="domain-btn" onclick="filterDomain('B3', this)">Pressure</button>
+        <button class="domain-btn" onclick="filterDomain('C', this)">Heat</button>
+        <button class="domain-btn" onclick="filterDomain('E', this)">Magnetism</button>
+        <button class="domain-btn" onclick="filterDomain('F', this)">Modern</button>
+        <button class="domain-btn" onclick="filterDomain('G', this)">Nature of Sci</button>
+    </div>
+
+    <div class="controls">
+        <button class="control-btn btn-reset" onclick="resetAll()">🔄 Reset All</button>
+        <button class="control-btn btn-score" onclick="showScore()">📊 View Score</button>
+        <button class="control-btn btn-next" onclick="showUnanswered()">⏭️ Next Unanswered</button>
+    </div>
+
+    <div class="progress-container">
+        <div class="progress-bar-bg">
+            <div class="progress-bar-fill" id="progressFill" style="width: 0%"></div>
+        </div>
+        <div class="progress-text">
+            <span id="progressLabel">0 of 200 answered</span>
+            <span id="progressPercent">0%</span>
+        </div>
+    </div>
+
+    <div class="filter-info" id="filterInfo"></div>
+    <div id="questionsContainer"></div>
+</div>
+
+<div class="modal-overlay" id="scoreModal">
+    <div class="modal-content">
+        <div class="modal-emoji" id="modalEmoji">🎯</div>
+        <div class="modal-score" id="modalScore">0/0</div>
+        <div class="modal-label" id="modalLabel">Keep going!</div>
+        <div class="modal-bar-bg">
+            <div class="modal-bar-fill" id="modalBarFill" style="width:0%; background: linear-gradient(90deg, var(--primary), var(--cyan));"></div>
+        </div>
+        <button class="modal-close" onclick="closeModal()">Got it!</button>
+    </div>
+</div>
+
+<button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+// ======================== PARTICLE BACKGROUND ========================
+const pCanvas = document.getElementById('particles');
+const pCtx = pCanvas.getContext('2d');
+let particles = [];
+
+function resizeParticles() {
+    pCanvas.width = window.innerWidth;
+    pCanvas.height = window.innerHeight;
+}
+resizeParticles();
+window.addEventListener('resize', resizeParticles);
+
+for (let i = 0; i < 50; i++) {
+    particles.push({
+        x: Math.random() * pCanvas.width,
+        y: Math.random() * pCanvas.height,
+        vx: (Math.random() - 0.5) * 0.3,
+        vy: (Math.random() - 0.5) * 0.3,
+        r: Math.random() * 2 + 0.5,
+        color: ['rgba(124,92,255,', 'rgba(0,212,255,', 'rgba(255,0,212,'][Math.floor(Math.random()*3)]
+    });
+}
+
+function animateParticles() {
+    pCtx.clearRect(0, 0, pCanvas.width, pCanvas.height);
+    particles.forEach(p => {
+        p.x += p.vx;
+        p.y += p.vy;
+        if (p.x < 0 || p.x > pCanvas.width) p.vx *= -1;
+        if (p.y < 0 || p.y > pCanvas.height) p.vy *= -1;
+        pCtx.beginPath();
+        pCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        pCtx.fillStyle = p.color + '0.4)';
+        pCtx.fill();
+    });
+    requestAnimationFrame(animateParticles);
+}
+animateParticles();
+
+// ======================== CONFETTI ========================
+const cCanvas = document.getElementById('confetti');
+const cCtx = cCanvas.getContext('2d');
+let confettiPieces = [];
+
+function resizeConfetti() {
+    cCanvas.width = window.innerWidth;
+    cCanvas.height = window.innerHeight;
+}
+resizeConfetti();
+window.addEventListener('resize', resizeConfetti);
+
+function launchConfetti(count = 80) {
+    for (let i = 0; i < count; i++) {
+        confettiPieces.push({
+            x: Math.random() * cCanvas.width,
+            y: -20,
+            w: Math.random() * 8 + 4,
+            h: Math.random() * 6 + 3,
+            vx: (Math.random() - 0.5) * 6,
+            vy: Math.random() * 4 + 2,
+            rot: Math.random() * 360,
+            rotSpeed: (Math.random() - 0.5) * 10,
+            color: ['#7c5cff','#00e676','#00d4ff','#ffd700','#ff00d4','#ff4757','#ff9f43','#00ff88'][Math.floor(Math.random()*8)],
+            life: 1
+        });
+    }
+}
+
+function animateConfetti() {
+    cCtx.clearRect(0, 0, cCanvas.width, cCanvas.height);
+    confettiPieces = confettiPieces.filter(c => c.life > 0);
+    confettiPieces.forEach(c => {
+        c.x += c.vx;
+        c.y += c.vy;
+        c.vy += 0.1;
+        c.rot += c.rotSpeed;
+        c.life -= 0.008;
+        cCtx.save();
+        cCtx.translate(c.x, c.y);
+        cCtx.rotate(c.rot * Math.PI / 180);
+        cCtx.globalAlpha = c.life;
+        cCtx.fillStyle = c.color;
+        cCtx.fillRect(-c.w/2, -c.h/2, c.w, c.h);
+        cCtx.restore();
+    });
+    requestAnimationFrame(animateConfetti);
+}
+animateConfetti();
+
+// ======================== SPARKLES ON CARD ========================
+function createSparkles(element) {
+    const rect = element.getBoundingClientRect();
+    for (let i = 0; i < 12; i++) {
+        const sparkle = document.createElement('div');
+        sparkle.className = 'sparkle';
+        const tx = (Math.random() - 0.5) * 200;
+        const ty = (Math.random() - 0.5) * 200 - 50;
+        sparkle.style.cssText = `
+            left: ${Math.random() * 100}%;
+            top: ${Math.random() * 100}%;
+            background: ${['#00e676','#ffd700','#00d4ff','#ff00d4','#7c5cff'][Math.floor(Math.random()*5)]};
+            --tx: ${tx}px;
+            --ty: ${ty}px;
+            box-shadow: 0 0 6px currentColor;
+        `;
+        element.appendChild(sparkle);
+        setTimeout(() => sparkle.remove(), 1000);
+    }
+}
+
+// ======================== XP POPUP ========================
+function showXP(x, y, points) {
+    const el = document.createElement('div');
+    el.className = 'xp-popup';
+    el.textContent = `+${points} ⚡`;
+    el.style.left = x + 'px';
+    el.style.top = y + 'px';
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 1500);
+}
+
+// ======================== STREAK ========================
+let streak = 0;
+
+function showStreak(count) {
+    const el = document.getElementById('streakPopup');
+    let text, color;
+    if (count === 3) { text = '🔥 3 in a row!'; color = '#ff9f43'; }
+    else if (count === 5) { text = '⚡ 5 Streak!'; color = '#00d4ff'; launchConfetti(40); }
+    else if (count === 10) { text = '🏆 10 Streak!'; color = '#ffd700'; launchConfetti(100); }
+    else if (count === 15) { text = '💎 15 STREAK!'; color = '#ff00d4'; launchConfetti(120); }
+    else if (count === 20) { text = '👑 20 LEGENDARY!'; color = '#ffd700'; launchConfetti(150); }
+    else if (count % 10 === 0) { text = `🌟 ${count} STREAK!`; color = '#ffd700'; launchConfetti(100); }
+    else return;
+
+    el.textContent = text;
+    el.style.color = color;
+    el.className = 'streak-popup show';
+    setTimeout(() => { el.className = 'streak-popup'; }, 1300);
+}
+
+
+// ======================== MCQ DATA ========================
+const mcqs = [
+  {id:1,domain:"A",tag:"Measurements",q:"Which of the following is a non-physical quantity?",opts:["Mass","Beauty","Length","Time"],ans:1,solution:`"Beauty" is a non-physical quantity — it cannot be measured with instruments, has no unit or magnitude in the physical sense. Mass, length, and time are all measurable physical quantities.`},
+  {id:2,domain:"A",tag:"Measurements",q:"A physical quantity always consists of:",opts:["A magnitude only","A unit only","A magnitude and a unit","A direction only"],ans:2,solution:`By definition, a physical quantity consists of a numerical magnitude AND a unit (e.g., 5 kg, 3 m).`},
+  {id:3,domain:"A",tag:"Measurements",q:"Which of the following is a base physical quantity?",opts:["Speed","Force","Electric current","Area"],ans:2,solution:`The seven SI base quantities are: length, mass, time, electric current, temperature, amount of substance, luminous intensity. Electric current (unit: ampere) is a base quantity. Speed, force, and area are derived.`},
+  {id:4,domain:"A",tag:"Measurements",q:"The SI unit of luminous intensity is:",opts:["Candela","Mole","Kelvin","Ampere"],ans:0,solution:`The SI unit of luminous intensity is the candela (cd). Mole is for amount of substance, kelvin for temperature, and ampere for electric current.`},
+  {id:5,domain:"A",tag:"Measurements",q:"How many base units are there in the International System of Units (SI)?",opts:["5","6","7","9"],ans:2,solution:`The SI system has exactly 7 base units: metre, kilogram, second, ampere, kelvin, mole, candela.`},
+  {id:6,domain:"A",tag:"Measurements",q:"The SI unit of temperature is:",opts:["Fahrenheit","Celsius","Kelvin","Rankine"],ans:2,solution:`The SI base unit of temperature is the kelvin (K), not Celsius or Fahrenheit.`},
+  {id:7,domain:"A",tag:"Measurements",q:"Which of the following is a derived unit?",opts:["Kilogram","Metre","Newton","Second"],ans:2,solution:`Newton (N = kg·m/s²) is derived from base units. Kilogram, metre, and second are all base units.`},
+  {id:8,domain:"A",tag:"Measurements",q:"Express 0.00056 m in scientific notation:",opts:["5.6 × 10⁻⁴ m","56 × 10⁻⁵ m","0.56 × 10⁻³ m","5.6 × 10⁴ m"],ans:0,solution:`0.00056 = 5.6 × 10⁻⁴. Move the decimal 4 places to the right to get 5.6.`},
+  {id:9,domain:"A",tag:"Measurements",q:'The prefix "nano" represents:',opts:["10⁻¹²","10⁻⁹","10⁻⁶","10⁻³"],ans:1,solution:`The prefix "nano" = 10⁻⁹. Pico = 10⁻¹², micro = 10⁻⁶, milli = 10⁻³.`},
+  {id:10,domain:"A",tag:"Measurements",q:"1 GHz is equal to:",opts:["10⁶ Hz","10⁹ Hz","10¹² Hz","10³ Hz"],ans:1,solution:`Giga (G) = 10⁹, so 1 GHz = 10⁹ Hz.`},
+  {id:11,domain:"A",tag:"Measurements",q:"Which of the following is a scalar quantity?",opts:["Displacement","Velocity","Speed","Acceleration"],ans:2,solution:`Speed has only magnitude (no direction), so it is scalar. Displacement, velocity, and acceleration are all vectors.`},
+  {id:12,domain:"A",tag:"Measurements",q:"A vector quantity has:",opts:["Magnitude only","Direction only","Magnitude and direction","Neither magnitude nor direction"],ans:2,solution:`By definition, a vector quantity has both magnitude and direction.`},
+  {id:13,domain:"A",tag:"Measurements",q:"Which of the following is a vector quantity?",opts:["Distance","Mass","Momentum","Energy"],ans:2,solution:`Momentum (p = mv) has direction (same as velocity), making it a vector. Distance, mass, and energy are scalars.`},
+  {id:14,domain:"A",tag:"Measurements",q:"Temperature is classified as a:",opts:["Vector quantity","Scalar quantity","Base unit","Derived unit"],ans:1,solution:`Temperature has magnitude only (no direction), so it is a scalar quantity.`},
+  {id:15,domain:"A",tag:"Measurements",q:"The resultant of two vectors of magnitudes 3 N and 4 N acting at right angles is:",opts:["7 N","1 N","5 N","12 N"],ans:2,solution:`Using Pythagoras: R = √(3² + 4²) = √(9 + 16) = √25 = 5 N.`},
+  {id:16,domain:"A",tag:"Measurements",q:"Two displacement vectors of 6 m (East) and 8 m (North) give a resultant of:",opts:["14 m","2 m","10 m","48 m"],ans:2,solution:`R = √(6² + 8²) = √(36 + 64) = √100 = 10 m.`},
+  {id:17,domain:"A",tag:"Measurements",q:"The least count of a vernier caliper with smallest main-scale division 1 mm and 10 vernier divisions is:",opts:["0.01 mm","0.1 mm","1 mm","0.5 mm"],ans:1,solution:`Least count = smallest main scale division / number of vernier divisions = 1 mm / 10 = 0.1 mm.`},
+  {id:18,domain:"A",tag:"Measurements",q:"A micrometer screw gauge typically has a least count of:",opts:["0.1 mm","0.01 mm","0.001 mm","1 mm"],ans:1,solution:`A standard micrometer screw gauge has a least count of 0.01 mm (10 μm).`},
+  {id:19,domain:"A",tag:"Measurements",q:"The volume of an irregularly shaped solid can be found by:",opts:["Using a ruler","Displacement method","Using a protractor","Using a stopwatch"],ans:1,solution:`The displacement method involves submerging the solid in water and measuring the volume of water displaced.`},
+  {id:20,domain:"A",tag:"Measurements",q:"Random errors can be reduced by:",opts:["Using a different instrument","Taking multiple readings and averaging","Changing the observer","Ignoring outliers"],ans:1,solution:`Random errors are unpredictable; taking multiple readings and calculating the average minimizes their effect.`},
+  {id:21,domain:"A",tag:"Measurements",q:"A systematic error:",opts:["Varies randomly","Is always in the same direction","Can be reduced by averaging","Has no effect on results"],ans:1,solution:`Systematic errors are consistent — always in the same direction (too high or too low). They cannot be reduced by averaging.`},
+  {id:22,domain:"A",tag:"Measurements",q:"Accuracy refers to how close a measurement is to the:",opts:["Mean value","True value","Previous value","Maximum value"],ans:1,solution:`Accuracy = closeness to the true value.`},
+  {id:23,domain:"A",tag:"Measurements",q:"Precision refers to how close measured values are to:",opts:["The true value","Each other","Zero","The instrument's maximum reading"],ans:1,solution:`Precision = closeness of repeated measurements to each other.`},
+  {id:24,domain:"A",tag:"Measurements",q:'The prefix "tera" stands for:',opts:["10⁶","10⁹","10¹²","10¹⁵"],ans:2,solution:`Tera (T) = 10¹². Mega = 10⁶, Giga = 10⁹, Peta = 10¹⁵.`},
+  {id:25,domain:"A",tag:"Measurements",q:"Which prefix represents 10⁻²?",opts:["Milli","Centi","Deci","Micro"],ans:1,solution:`Centi (c) = 10⁻². Milli = 10⁻³, Deci = 10⁻¹, Micro = 10⁻⁶.`},
+  {id:26,domain:"A",tag:"Measurements",q:"5 km is equal to:",opts:["500 m","5000 m","50 000 m","50 m"],ans:1,solution:`1 km = 1000 m, so 5 km = 5000 m.`},
+  {id:27,domain:"A",tag:"Measurements",q:"Electric field strength is a:",opts:["Scalar","Vector","Base quantity","Dimensionless quantity"],ans:1,solution:`Electric field strength has both magnitude and direction → vector.`},
+  {id:28,domain:"A",tag:"Measurements",q:"Gravitational field strength is measured in:",opts:["N","N/kg","kg·m/s","J"],ans:1,solution:`Gravitational field strength g = W/m, with units N/kg.`},
+  {id:29,domain:"A",tag:"Measurements",q:"A reasonable estimate for the height of a classroom door is about:",opts:["0.2 m","2 m","20 m","200 m"],ans:1,solution:`A standard classroom door is approximately 2 m tall.`},
+  {id:30,domain:"A",tag:"Measurements",q:"Which instrument is most suitable for measuring the diameter of a thin wire?",opts:["Metre rule","Measuring tape","Micrometer screw gauge","Measuring cylinder"],ans:2,solution:`A micrometer screw gauge (least count 0.01 mm) is most suitable for thin wire diameter.`},
+  {id:31,domain:"B1",tag:"Kinematics",q:"A body moving back and forth about a fixed point has:",opts:["Translatory motion","Rotatory motion","Vibratory motion","Random motion"],ans:2,solution:`A body moving back and forth about a mean (fixed) position exhibits vibratory motion.`},
+  {id:32,domain:"B1",tag:"Kinematics",q:"A ball rolling on a straight track is an example of:",opts:["Circular motion","Linear motion","Random motion","Vibratory motion"],ans:1,solution:`A ball rolling on a straight track is linear (translatory) motion.`},
+  {id:33,domain:"B1",tag:"Kinematics",q:"The motion of gas molecules is an example of:",opts:["Linear motion","Circular motion","Random motion","Rotatory motion"],ans:2,solution:`Gas molecules move in random directions — random motion.`},
+  {id:34,domain:"B1",tag:"Kinematics",q:"Distance is a ______ quantity while displacement is a ______ quantity.",opts:["Vector, Scalar","Scalar, Vector","Vector, Vector","Scalar, Scalar"],ans:1,solution:`Distance = scalar (no direction), Displacement = vector (has direction).`},
+  {id:35,domain:"B1",tag:"Kinematics",q:"Speed is defined as:",opts:["Distance / Time","Displacement / Time","Time / Distance","Velocity / Time"],ans:0,solution:`Speed = distance / time. Velocity = displacement / time.`},
+  {id:36,domain:"B1",tag:"Kinematics",q:"Velocity is defined as:",opts:["Distance / Time","Displacement / Time","Speed / Time","Acceleration / Time"],ans:1,solution:`Velocity = displacement / time. It is a vector quantity.`},
+  {id:37,domain:"B1",tag:"Kinematics",q:"A car travels 100 km in 2 hours. Its average speed is:",opts:["200 km/h","50 km/h","100 km/h","25 km/h"],ans:1,solution:`Average speed = total distance / total time = 100 km / 2 h = 50 km/h.`},
+  {id:38,domain:"B1",tag:"Kinematics",q:"The speed of a car at a particular instant of time is called:",opts:["Average speed","Uniform speed","Instantaneous speed","Variable speed"],ans:2,solution:`Speed at a particular instant = instantaneous speed.`},
+  {id:39,domain:"B1",tag:"Kinematics",q:"A body moves 30 m East then 40 m North. The magnitude of displacement is:",opts:["70 m","50 m","10 m","35 m"],ans:1,solution:`Displacement = √(30² + 40²) = √(900 + 1600) = √2500 = 50 m (Pythagoras).`},
+  {id:40,domain:"B1",tag:"Kinematics",q:"Acceleration is defined as:",opts:["Change in distance / time","Change in velocity / time","Velocity × time","Distance / time²"],ans:1,solution:`Acceleration = change in velocity / time = Δv/Δt.`},
+  {id:41,domain:"B1",tag:"Kinematics",q:"The SI unit of acceleration is:",opts:["m/s","m/s²","km/h","N"],ans:1,solution:`From a = Δv/Δt, units: (m/s)/s = m/s².`},
+  {id:42,domain:"B1",tag:"Kinematics",q:"Deceleration is also called:",opts:["Positive acceleration","Negative acceleration","Zero acceleration","Uniform velocity"],ans:1,solution:`Deceleration = negative acceleration (object slowing down).`},
+  {id:43,domain:"B1",tag:"Kinematics",q:"A car increases its speed from 10 m/s to 30 m/s in 5 s. Its acceleration is:",opts:["2 m/s²","4 m/s²","6 m/s²","8 m/s²"],ans:1,solution:`a = (30 − 10) / 5 = 20/5 = 4 m/s².`},
+  {id:44,domain:"B1",tag:"Kinematics",q:"A train traveling at 20 m/s comes to rest in 40 s. The magnitude of deceleration is:",opts:["2 m/s²","0.5 m/s²","0.2 m/s²","800 m/s²"],ans:1,solution:`a = (0 − 20)/40 = −0.5 m/s². Magnitude = 0.5 m/s².`},
+  {id:45,domain:"B1",tag:"Kinematics",q:"On a distance-time graph, a horizontal line indicates the object is:",opts:["Moving with constant speed","Accelerating","At rest","Decelerating"],ans:2,solution:`A horizontal line on a distance-time graph means distance isn't changing → object is at rest.`},
+  {id:46,domain:"B1",tag:"Kinematics",q:"The gradient of a distance-time graph gives:",opts:["Acceleration","Speed","Distance","Time"],ans:1,solution:`Gradient of distance-time graph = Δdistance/Δtime = speed.`},
+  {id:47,domain:"B1",tag:"Kinematics",q:"The area under a speed-time graph gives:",opts:["Acceleration","Speed","Distance travelled","Force"],ans:2,solution:`Area under speed-time graph = speed × time = distance travelled.`},
+  {id:48,domain:"B1",tag:"Kinematics",q:"On a speed-time graph, a horizontal line represents:",opts:["Constant acceleration","Constant speed","Increasing speed","Object at rest"],ans:1,solution:`Horizontal line on speed-time graph → speed constant → constant speed.`},
+  {id:49,domain:"B1",tag:"Kinematics",q:"On a speed-time graph, a straight line with positive slope represents:",opts:["Constant speed","Constant acceleration","Decreasing speed","Zero acceleration"],ans:1,solution:`Positive slope on speed-time graph → speed increasing uniformly → constant acceleration.`},
+  {id:50,domain:"B1",tag:"Kinematics",q:"The gradient of a speed-time graph gives:",opts:["Distance","Speed","Acceleration","Momentum"],ans:2,solution:`Gradient of speed-time graph = Δv/Δt = acceleration.`},
+  {id:51,domain:"B1",tag:"Kinematics",q:"The approximate value of free-fall acceleration near the Earth's surface is:",opts:["10 m/s","9.8 m/s²","9.8 m/s","8.9 m/s²"],ans:1,solution:`Free-fall acceleration near Earth ≈ 9.8 m/s².`},
+  {id:52,domain:"B1",tag:"Kinematics",q:"An object is dropped from a height. After 2 s, its speed is approximately (neglecting air resistance):",opts:["9.8 m/s","19.6 m/s","4.9 m/s","29.4 m/s"],ans:1,solution:`v = g × t = 9.8 × 2 = 19.6 m/s (using v = u + at, u = 0).`},
+  {id:53,domain:"B1",tag:"Kinematics",q:"The universal speed limit for any object in the universe is approximately:",opts:["3 × 10⁶ m/s","3 × 10⁸ m/s","3 × 10¹⁰ m/s","3 × 10⁵ m/s"],ans:1,solution:`The universal speed limit = speed of light ≈ 3 × 10⁸ m/s.`},
+  {id:54,domain:"B1",tag:"Kinematics",q:"If a car travels 120 km in the first 2 hours and 180 km in the next 3 hours, its average speed is:",opts:["60 km/h","50 km/h","90 km/h","150 km/h"],ans:0,solution:`Total distance = 300 km, Total time = 5 h, Average speed = 60 km/h.`},
+  {id:55,domain:"B1",tag:"Kinematics",q:"Uniform velocity means:",opts:["Equal distances in equal intervals of time in the same direction","Changing speed","Changing direction","Zero displacement"],ans:0,solution:`Uniform velocity = equal displacements in equal intervals in the same direction.`},
+  {id:56,domain:"B1",tag:"Kinematics",q:"Non-uniform velocity means the object changes its:",opts:["Mass","Speed or direction or both","Weight","Shape"],ans:1,solution:`Non-uniform velocity = either speed, direction, or both are changing.`},
+  {id:57,domain:"B1",tag:"Kinematics",q:"A body has non-uniform acceleration when:",opts:["Its velocity changes by equal amounts in equal time intervals","Its velocity changes by unequal amounts in equal time intervals","It is at rest","It moves with constant speed"],ans:1,solution:`Non-uniform acceleration: velocity changes by unequal amounts in equal time intervals.`},
+  {id:58,domain:"B1",tag:"Kinematics",q:"The gradient of a curved distance-time graph at any point gives:",opts:["Average speed","Instantaneous speed","Acceleration","Total distance"],ans:1,solution:`The tangent at a point on a curved distance-time graph gives instantaneous speed.`},
+  {id:59,domain:"B1",tag:"Kinematics",q:"A freely falling body near Earth has acceleration approximately equal to:",opts:["0 m/s²","9.8 m/s²","98 m/s²","1 m/s²"],ans:1,solution:`Free fall acceleration near Earth ≈ 9.8 m/s².`},
+  {id:60,domain:"B1",tag:"Kinematics",q:"On a speed-time graph, the area of a triangle under the line represents:",opts:["Average speed","Acceleration","Distance during acceleration","Force"],ans:2,solution:`Triangular area = ½ × base × height = distance travelled during acceleration.`},
+  {id:61,domain:"B2",tag:"Dynamics",q:"Mass is a measure of:",opts:["Weight of an object","Volume of an object","Quantity of matter in an object","Density of an object"],ans:2,solution:`Mass = measure of the quantity of matter in an object.`},
+  {id:62,domain:"B2",tag:"Dynamics",q:"The property of a body by which it resists a change in its state of rest or motion is called:",opts:["Momentum","Inertia","Force","Friction"],ans:1,solution:`Inertia = tendency of a body to resist change in its state of rest or motion.`},
+  {id:63,domain:"B2",tag:"Dynamics",q:"Weight is:",opts:["A scalar quantity","The same as mass","The gravitational force on an object","Measured in kilograms"],ans:2,solution:`Weight is the gravitational force on an object (W = mg), measured in newtons.`},
+  {id:64,domain:"B2",tag:"Dynamics",q:"The equation W = mg gives:",opts:["Mass","Density","Weight","Momentum"],ans:2,solution:`W = mg gives weight.`},
+  {id:65,domain:"B2",tag:"Dynamics",q:"What is the weight of a 5 kg object on the Moon (g_moon = 1.6 m/s²)?",opts:["8 N","49 N","1.6 N","80 N"],ans:0,solution:`W = mg = 5 × 1.6 = 8 N.`},
+  {id:66,domain:"B2",tag:"Dynamics",q:"Gravitational field strength is defined as:",opts:["Mass per unit volume","Force per unit mass","Weight per unit volume","Energy per unit mass"],ans:1,solution:`Gravitational field strength = force per unit mass = W/m.`},
+  {id:67,domain:"B2",tag:"Dynamics",q:"The equation g = W/m has units:",opts:["m/s","N/kg","kg/m³","J/kg"],ans:1,solution:`g = W/m → units = N/kg (equivalent to m/s²).`},
+  {id:68,domain:"B2",tag:"Dynamics",q:"Which is a contact force?",opts:["Gravitational force","Electrostatic force","Friction","Magnetic force"],ans:2,solution:`Friction requires physical contact → contact force.`},
+  {id:69,domain:"B2",tag:"Dynamics",q:"Which is a non-contact force?",opts:["Tension","Friction","Air resistance","Gravitational force"],ans:3,solution:`Gravitational force acts without physical contact → non-contact force.`},
+  {id:70,domain:"B2",tag:"Dynamics",q:"The three fundamental forces of nature are gravitational, strong nuclear, and:",opts:["Friction","Electroweak","Tension","Normal force"],ans:1,solution:`Three fundamental forces: gravitational, strong nuclear, electroweak.`},
+  {id:71,domain:"B2",tag:"Dynamics",q:"The Pakistani scientist who won the Nobel Prize for electroweak unification is:",opts:["Abdul Qadeer Khan","Abdus Salam","Atta-ur-Rahman","Pervez Hoodbhoy"],ans:1,solution:`Dr. Abdus Salam won the Nobel Prize (1979) for electroweak unification.`},
+  {id:72,domain:"B2",tag:"Dynamics",q:"Newton's first law is also called the law of:",opts:["Acceleration","Action-Reaction","Inertia","Gravitation"],ans:2,solution:`Newton's first law = law of inertia.`},
+  {id:73,domain:"B2",tag:"Dynamics",q:"Newton's first law states that an object continues in its state of rest or uniform motion unless acted upon by:",opts:["Balanced force","Unbalanced (resultant) force","Friction","Gravity only"],ans:1,solution:`An object stays at rest or uniform motion unless acted upon by an unbalanced force.`},
+  {id:74,domain:"B2",tag:"Dynamics",q:"According to Newton's second law, F =:",opts:["mv","ma","mg","mΔx"],ans:1,solution:`Newton's second law: F = ma.`},
+  {id:75,domain:"B2",tag:"Dynamics",q:"A resultant force of 20 N acts on a 4 kg mass. The acceleration is:",opts:["80 m/s²","5 m/s²","0.2 m/s²","24 m/s²"],ans:1,solution:`a = F/m = 20/4 = 5 m/s².`},
+  {id:76,domain:"B2",tag:"Dynamics",q:"Newton's third law states that action and reaction forces:",opts:["Act on the same body","Are unequal","Are equal and opposite and act on different bodies","Cancel each other"],ans:2,solution:`Newton's third law: equal and opposite forces acting on different bodies.`},
+  {id:77,domain:"B2",tag:"Dynamics",q:"A boy pushes against a wall. The wall pushes back on the boy. This is Newton's:",opts:["First law","Second law","Third law","Law of gravitation"],ans:2,solution:`Action-reaction pair → Newton's third law.`},
+  {id:78,domain:"B2",tag:"Dynamics",q:"Newton's laws of motion are not exact for objects moving close to:",opts:["The speed of sound","The speed of light","100 m/s","Zero speed"],ans:1,solution:`Newton's laws break down near the speed of light (relativity needed).`},
+  {id:79,domain:"B2",tag:"Dynamics",q:"Two forces of 5 N and 3 N act in the same direction. The resultant is:",opts:["2 N","8 N","15 N","1.67 N"],ans:1,solution:`Same direction: resultant = 5 + 3 = 8 N.`},
+  {id:80,domain:"B2",tag:"Dynamics",q:"Two forces of 10 N and 6 N act in opposite directions. The resultant force is:",opts:["16 N","60 N","4 N","3.6 N"],ans:2,solution:`Opposite directions: resultant = 10 − 6 = 4 N.`},
+  {id:81,domain:"B2",tag:"Dynamics",q:"Momentum is defined as:",opts:["Force × time","Mass × velocity","Mass × acceleration","Force / area"],ans:1,solution:`Momentum p = mass × velocity.`},
+  {id:82,domain:"B2",tag:"Dynamics",q:"The SI unit of momentum is:",opts:["N·s","kg·m/s","Both A and B","J"],ans:2,solution:`kg·m/s = N·s (since N = kg·m/s²), so both are correct.`},
+  {id:83,domain:"B2",tag:"Dynamics",q:"Impulse is equal to:",opts:["Force × displacement","Change in momentum","Mass × acceleration","Power × time"],ans:1,solution:`Impulse = FΔt = Δp (change in momentum).`},
+  {id:84,domain:"B2",tag:"Dynamics",q:"The formula for impulse is:",opts:["F / Δt","F × Δt","m × a","m × g"],ans:1,solution:`Impulse = F × Δt.`},
+  {id:85,domain:"B2",tag:"Dynamics",q:"The law of conservation of momentum states that in the absence of external force:",opts:["Momentum increases","Total momentum remains constant","Momentum decreases","Velocity remains constant"],ans:1,solution:`Total momentum of an isolated system remains constant.`},
+  {id:86,domain:"B2",tag:"Dynamics",q:"A 2 kg ball moving at 3 m/s collides with a stationary 1 kg ball. They stick together. Their common velocity is:",opts:["3 m/s","6 m/s","2 m/s","1 m/s"],ans:2,solution:`2×3 + 1×0 = (2+1)×v → 6 = 3v → v = 2 m/s.`},
+  {id:87,domain:"B2",tag:"Dynamics",q:"Resultant force in terms of momentum is F =:",opts:["Δp × Δt","Δp / Δt","m × v","m × g"],ans:1,solution:`F = Δp/Δt = rate of change of momentum.`},
+  {id:88,domain:"B2",tag:"Dynamics",q:"Friction always acts:",opts:["In the direction of motion","Opposite to the relative motion","Perpendicular to motion","At 45° to motion"],ans:1,solution:`Friction opposes relative motion between surfaces.`},
+  {id:89,domain:"B2",tag:"Dynamics",q:"Rolling friction is generally ______ sliding friction:",opts:["Greater than","Less than","Equal to","Not related to"],ans:1,solution:`Rolling friction < sliding friction for the same surfaces.`},
+  {id:90,domain:"B2",tag:"Dynamics",q:"Friction can be reduced by:",opts:["Making surfaces rougher","Lubrication","Increasing normal force","Increasing contact area always"],ans:1,solution:`Lubrication reduces friction by providing a thin layer between surfaces.`},
+  {id:91,domain:"B2",tag:"Dynamics",q:"An object falling through air eventually reaches terminal velocity when:",opts:["Weight > air resistance","Weight < air resistance","Weight = air resistance","There is no air resistance"],ans:2,solution:`Terminal velocity: weight = drag force, net force = 0.`},
+  {id:92,domain:"B2",tag:"Dynamics",q:"Like parallel forces are forces that act:",opts:["In opposite directions","In the same direction","At right angles","At random angles"],ans:1,solution:`Like parallel forces act in the same direction.`},
+  {id:93,domain:"B2",tag:"Dynamics",q:"The moment of a force about a pivot is:",opts:["Force × distance along the force","Force × perpendicular distance from pivot","Force / distance","Force × time"],ans:1,solution:`Moment = force × perpendicular distance from the pivot.`},
+  {id:94,domain:"B2",tag:"Dynamics",q:"The principle of moments states that for equilibrium, the sum of clockwise moments equals:",opts:["Zero","The sum of anticlockwise moments","The total force","The weight"],ans:1,solution:`Principle of moments: Σ clockwise moments = Σ anticlockwise moments.`},
+  {id:95,domain:"B2",tag:"Dynamics",q:"A uniform metre rule balanced at 50 cm. A 2 N weight at 20 cm. To balance, weight at 80 cm should be:",opts:["1 N","2 N","3 N","4 N"],ans:1,solution:`2 × (50−20) = W × (80−50) → 60 = 30W → W = 2 N.`},
+  {id:96,domain:"B2",tag:"Dynamics",q:"The centre of gravity of an object is the point where:",opts:["Mass is maximum","The entire weight appears to act","Density is highest","Volume is largest"],ans:1,solution:`Centre of gravity = point where entire weight appears to act.`},
+  {id:97,domain:"B2",tag:"Dynamics",q:"The stability of an object can be increased by:",opts:["Raising its centre of gravity","Decreasing its base area","Lowering its centre of gravity and increasing base area","Making it taller"],ans:2,solution:`Lower centre of gravity + wider base = greater stability.`},
+  {id:98,domain:"B2",tag:"Dynamics",q:"A body is in stable equilibrium when its centre of gravity is:",opts:["As high as possible","As low as possible","Outside the base","Moving"],ans:1,solution:`Stable equilibrium → centre of gravity is low.`},
+  {id:99,domain:"B2",tag:"Dynamics",q:"A rotating body will continue rotating unless acted upon by a resultant:",opts:["Force","Momentum","Moment (torque)","Velocity"],ans:2,solution:`Newton's first law for rotation: continues unless acted on by resultant torque.`},
+  {id:100,domain:"B2",tag:"Dynamics",q:"Centripetal force acts:",opts:["Tangent to the circular path","Away from the centre","Toward the centre of the circular path","In the direction of velocity"],ans:2,solution:`Centripetal force always acts toward the centre.`},
+  {id:101,domain:"B2",tag:"Dynamics",q:"A stone whirled on a string — the centripetal force is provided by:",opts:["Weight","Friction","Tension in the string","Normal force"],ans:2,solution:`Tension in the string provides centripetal force.`},
+  {id:102,domain:"B2",tag:"Dynamics",q:"For the Moon orbiting the Earth, centripetal force is provided by:",opts:["Moon's inertia","Gravitational force","Magnetic force","Electrostatic force"],ans:1,solution:`Gravity provides centripetal force for orbital motion.`},
+  {id:103,domain:"B2",tag:"Dynamics",q:"Forces may produce a change in:",opts:["Mass of an object","Size and shape of an object","Number of atoms","Type of material"],ans:1,solution:`Forces can change size and shape (deformation).`},
+  {id:104,domain:"B2",tag:"Dynamics",q:"The spring constant k is defined as:",opts:["Extension / Force","Force / Extension","Force × Extension","Force × Distance"],ans:1,solution:`k = Force / Extension = F/x.`},
+  {id:105,domain:"B2",tag:"Dynamics",q:"The SI unit of spring constant is:",opts:["N","N/m","m/N","J"],ans:1,solution:`k = F/x → units = N/m.`},
+  {id:106,domain:"B2",tag:"Dynamics",q:"A force of 10 N extends a spring by 0.05 m. The spring constant is:",opts:["0.5 N/m","2 N/m","200 N/m","50 N/m"],ans:2,solution:`k = F/x = 10/0.05 = 200 N/m.`},
+  {id:107,domain:"B2",tag:"Dynamics",q:"The limit of proportionality is the point beyond which:",opts:["Hooke's law is obeyed","Force and extension are no longer proportional","The spring breaks","The spring returns to its original length"],ans:1,solution:`Beyond this point, force and extension are no longer proportional.`},
+  {id:108,domain:"B2",tag:"Dynamics",q:"Hooke's Law states that extension is directly proportional to:",opts:["Mass","Applied force (within the limit of proportionality)","Volume","Temperature"],ans:1,solution:`Hooke's Law: F ∝ x within proportional limit.`},
+  {id:109,domain:"B2",tag:"Dynamics",q:"A steel spring has a ______ spring constant compared to a rubber band:",opts:["Lower","Same","Higher","Zero"],ans:2,solution:`Steel is stiffer → higher spring constant.`},
+  {id:110,domain:"B2",tag:"Dynamics",q:"Work done is defined as:",opts:["Force × time","Force × distance moved in the direction of the force","Force / distance","Power × distance"],ans:1,solution:`Work = force × distance moved in the direction of force.`},
+  {id:111,domain:"B2",tag:"Dynamics",q:"The SI unit of work is:",opts:["Watt","Newton","Joule","Pascal"],ans:2,solution:`SI unit of work = joule (J) = N·m.`},
+  {id:112,domain:"B2",tag:"Dynamics",q:"Energy is defined as:",opts:["The rate of doing work","The ability to do work","Force × displacement","Mass × velocity"],ans:1,solution:`Energy = the ability to do work.`},
+  {id:113,domain:"B2",tag:"Dynamics",q:"The formula for kinetic energy is:",opts:["mgh","½mv²","Fd","Pt"],ans:1,solution:`Kinetic energy Eₖ = ½mv².`},
+  {id:114,domain:"B2",tag:"Dynamics",q:"The formula for gravitational potential energy is:",opts:["½mv²","mgh","Fd","½kx²"],ans:1,solution:`Gravitational P.E. = mgh.`},
+  {id:115,domain:"B2",tag:"Dynamics",q:"A 2 kg object is moving at 10 m/s. Its kinetic energy is:",opts:["20 J","100 J","200 J","50 J"],ans:1,solution:`Eₖ = ½ × 2 × 10² = 100 J.`},
+  {id:116,domain:"B2",tag:"Dynamics",q:"The principle of conservation of energy states that energy:",opts:["Can be created","Can be destroyed","Cannot be created or destroyed, only transformed","Always increases"],ans:2,solution:`Energy cannot be created or destroyed, only converted.`},
+  {id:117,domain:"B2",tag:"Dynamics",q:"Perpetual motion machines do not work because:",opts:["They need electricity","Energy losses are unavoidable","They are too heavy","Friction can be eliminated"],ans:1,solution:`Unavoidable energy losses prevent perpetual motion.`},
+  {id:118,domain:"B2",tag:"Dynamics",q:"Power is defined as:",opts:["Energy × time","Work done / time","Force × velocity²","Mass × acceleration"],ans:1,solution:`Power = work done / time.`},
+  {id:119,domain:"B2",tag:"Dynamics",q:"The SI unit of power is:",opts:["Joule","Newton","Watt","Pascal"],ans:2,solution:`SI unit of power = watt (W) = J/s.`},
+  {id:120,domain:"B2",tag:"Dynamics",q:"Efficiency can never be 100% because:",opts:["There are always unavoidable energy losses","All energy is useful","Machines are perfectly designed","Power input equals power output always"],ans:0,solution:`Some energy is always lost to surroundings.`},
+  {id:121,domain:"B3",tag:"Pressure",q:"Pressure is defined as:",opts:["Force × Area","Force / Area","Area / Force","Force × Distance"],ans:1,solution:`Pressure = Force / Area = F/A.`},
+  {id:122,domain:"B3",tag:"Pressure",q:"The SI unit of pressure is:",opts:["N","Pa (Pascal)","J","W"],ans:1,solution:`SI unit of pressure = pascal (Pa) = N/m².`},
+  {id:123,domain:"B3",tag:"Pressure",q:"A block exerts a force of 200 N over an area of 0.5 m². The pressure is:",opts:["100 Pa","400 Pa","200 Pa","800 Pa"],ans:1,solution:`P = F/A = 200/0.5 = 400 Pa.`},
+  {id:124,domain:"B3",tag:"Pressure",q:"A knife cuts vegetables easily because:",opts:["It has large area","It has small contact area, producing high pressure","It is heavy","It is made of steel"],ans:1,solution:`Small area → high pressure for same force → cuts easily.`},
+  {id:125,domain:"B3",tag:"Pressure",q:"Atmospheric pressure decreases with:",opts:["Increase in depth","Increase in height","Decrease in height","Increase in temperature only"],ans:1,solution:`Atmospheric pressure decreases with increasing height.`},
+  {id:126,domain:"B3",tag:"Pressure",q:"Changes in atmospheric pressure may indicate a change in:",opts:["Mass","Weather","Volume","Density of solids"],ans:1,solution:`Atmospheric pressure changes indicate weather changes.`},
+  {id:127,domain:"B3",tag:"Pressure",q:"A liquid barometer works on the principle that atmosphere exerts:",opts:["No pressure","Pressure on the liquid surface","Force only downward","Equal pressure everywhere"],ans:1,solution:`Atmosphere pushes on the liquid surface, supporting the mercury column.`},
+  {id:128,domain:"B3",tag:"Pressure",q:"Pressure in a liquid increases with:",opts:["Decrease in depth","Increase in depth","Decrease in density","Increase in temperature"],ans:1,solution:`Liquid pressure increases with depth.`},
+  {id:129,domain:"B3",tag:"Pressure",q:"The formula for pressure at depth h in a liquid is:",opts:["P = ρg/h","P = ρgh","P = mgh","P = F/A only"],ans:1,solution:`Pressure at depth: P = ρgh.`},
+  {id:130,domain:"B3",tag:"Pressure",q:"A manometer is used to measure:",opts:["Temperature","Speed","Gas pressure","Electric current"],ans:2,solution:`A manometer measures gas pressure.`},
+  {id:131,domain:"B3",tag:"Pressure",q:"Pascal's law states that pressure applied to an enclosed fluid is transmitted:",opts:["Only downward","Only upward","Equally in all directions","In one direction"],ans:2,solution:`Pascal's law: transmitted equally in all directions.`},
+  {id:132,domain:"B3",tag:"Pressure",q:"A hydraulic press works on the principle of:",opts:["Archimedes' principle","Pascal's law","Newton's third law","Hooke's law"],ans:1,solution:`Hydraulic press operates on Pascal's law.`},
+  {id:133,domain:"B3",tag:"Pressure",q:"In a hydraulic system, a small force on a small piston produces a ______ force on a large piston:",opts:["Smaller","Equal","Larger","Zero"],ans:2,solution:`Same pressure, larger area → larger force.`},
+  {id:134,domain:"B3",tag:"Pressure",q:"Pressure at a surface produces a force in a direction:",opts:["Along the surface","At 45° to the surface","At right angles to the surface","Parallel to gravity only"],ans:2,solution:`Pressure acts perpendicular to any surface.`},
+  {id:135,domain:"B3",tag:"Pressure",q:"Hydraulic brakes in vehicles use:",opts:["Gas compression","Transmission of pressure through liquid","Spring mechanism","Magnetic force"],ans:1,solution:`Hydraulic brakes use Pascal's law — pressure through brake fluid.`},
+  {id:136,domain:"B3",tag:"Pressure",q:"The atmosphere exerts a pressure of approximately:",opts:["1 × 10³ Pa","1 × 10⁵ Pa","1 × 10⁷ Pa","1 × 10¹ Pa"],ans:1,solution:`Standard atmospheric pressure ≈ 1 × 10⁵ Pa.`},
+  {id:137,domain:"B3",tag:"Pressure",q:"A mercury barometer at sea level shows a column height of approximately:",opts:["76 mm","760 mm","7600 mm","7.6 mm"],ans:1,solution:`Mercury column ≈ 760 mm at sea level.`},
+  {id:138,domain:"B3",tag:"Pressure",q:"Pressure in a liquid depends on:",opts:["Shape of the container","Depth and density of liquid","Colour of the liquid","Width of the container"],ans:1,solution:`Depends on depth (h), density (ρ), and g — not container shape.`},
+  {id:139,domain:"B3",tag:"Pressure",q:"One pascal is equal to:",opts:["1 N/m","1 N/m²","1 kg/m²","1 J/m²"],ans:1,solution:`1 Pa = 1 N/m².`},
+  {id:140,domain:"B3",tag:"Pressure",q:"Hydraulic press: A₁ = 0.01 m², A₂ = 0.1 m², F₁ = 50 N. Force on large piston:",opts:["5 N","50 N","500 N","5000 N"],ans:2,solution:`P = 50/0.01 = 5000 Pa. F₂ = 5000 × 0.1 = 500 N.`},
+  {id:141,domain:"B3",tag:"Pressure",q:"In a U-tube manometer, the difference in liquid levels indicates:",opts:["Temperature difference","Pressure difference","Speed difference","Voltage difference"],ans:1,solution:`Height difference indicates pressure difference.`},
+  {id:142,domain:"B3",tag:"Pressure",q:"Why do deep-sea divers need special suits?",opts:["To stay warm","To withstand high pressure at depth","To swim faster","To see underwater"],ans:1,solution:`Enormous water pressure at depth requires protective suits.`},
+  {id:143,domain:"B3",tag:"Pressure",q:"The pressure exerted by a column of liquid of density ρ, height h, under gravity g is:",opts:["ρ/gh","gh/ρ","ρgh","ρg/h"],ans:2,solution:`P = ρgh.`},
+  {id:144,domain:"B3",tag:"Pressure",q:"A wider base for a building increases stability and:",opts:["Increases pressure on ground","Decreases pressure on ground","Has no effect on pressure","Increases weight"],ans:1,solution:`Wider base → same force over larger area → lower pressure.`},
+  {id:145,domain:"B3",tag:"Pressure",q:"In a hydraulic lift, equal pressure in both cylinders is based on:",opts:["Archimedes' principle","Pascal's law","Bernoulli's principle","Newton's law"],ans:1,solution:`Equal pressure = Pascal's law.`},
+  {id:146,domain:"C",tag:"Heat",q:"Density is defined as:",opts:["Mass × Volume","Mass / Volume","Volume / Mass","Weight / Volume"],ans:1,solution:`Density = mass / volume.`},
+  {id:147,domain:"C",tag:"Heat",q:"The SI unit of density is:",opts:["kg/m²","kg/m³","g/cm³","N/m³"],ans:1,solution:`SI unit of density = kg/m³.`},
+  {id:148,domain:"C",tag:"Heat",q:"In a solid, particles are:",opts:["Far apart and move freely","Close together and vibrate about fixed positions","Randomly distributed","In a gaseous state"],ans:1,solution:`Solid particles are closely packed, vibrating about fixed positions.`},
+  {id:149,domain:"C",tag:"Heat",q:"Plasma is described as a state of matter in which:",opts:["Particles are closely packed","A significant portion is made of ions or electrons","Matter is in solid form","Temperature is below absolute zero"],ans:1,solution:`Plasma = ionized gas with ions and free electrons.`},
+  {id:150,domain:"C",tag:"Heat",q:"An example of plasma is:",opts:["Ice","Water","Stars","Rocks"],ans:2,solution:`Stars are made of plasma — extremely hot ionized gas.`},
+  {id:151,domain:"C",tag:"Heat",q:"Absolute zero is approximately:",opts:["0°C","−100°C","−273°C","−373°C"],ans:2,solution:`Absolute zero ≈ −273°C (0 K).`},
+  {id:152,domain:"C",tag:"Heat",q:"At absolute zero, particles have:",opts:["Maximum kinetic energy","Least kinetic energy","Average kinetic energy","No mass"],ans:1,solution:`At absolute zero, particles have minimum kinetic energy.`},
+  {id:153,domain:"C",tag:"Heat",q:"An increase in temperature of an object increases its:",opts:["Mass","Internal energy","Volume only","Density"],ans:1,solution:`Higher temperature → increased internal energy.`},
+  {id:154,domain:"C",tag:"Heat",q:"A physical property used for measuring temperature is:",opts:["Colour of metal","Expansion of liquid","Hardness","Elasticity"],ans:1,solution:`Liquid expansion is used in liquid-in-glass thermometers.`},
+  {id:155,domain:"C",tag:"Heat",q:"Fixed points for calibrating a thermometer include:",opts:["Boiling point of oil","Ice point and steam point","Melting point of iron","Room temperature"],ans:1,solution:`Fixed points: ice point (0°C) and steam point (100°C).`},
+  {id:156,domain:"C",tag:"Heat",q:"The sensitivity of a thermometer refers to:",opts:["Its cost","How quickly it responds to small temperature changes","Its range","Its colour"],ans:1,solution:`Sensitivity = ability to detect small temperature changes.`},
+  {id:157,domain:"C",tag:"Heat",q:"A thermocouple thermometer is preferred for measuring:",opts:["Only low temperatures","Rapidly changing temperatures","Only body temperature","Atmospheric pressure"],ans:1,solution:`Thermocouples have fast response times for rapidly changing temperatures.`},
+  {id:158,domain:"C",tag:"Heat",q:"The range of a thermometer is:",opts:["Its least count","The difference between maximum and minimum temperatures it can measure","Its accuracy","Its precision"],ans:1,solution:`Range = span from minimum to maximum measurable temperature.`},
+  {id:159,domain:"C",tag:"Heat",q:"Linearity of a thermometer means:",opts:["It is long","Equal changes in temperature give equal changes in the physical property","It is straight","It is digital"],ans:1,solution:`Linearity = equal temperature changes produce equal property changes.`},
+  {id:160,domain:"C",tag:"Heat",q:"A liquid-in-glass thermometer can be made more sensitive by:",opts:["Using a wider bore","Using a narrower bore","Using less liquid","Making it shorter"],ans:1,solution:`Narrower bore → liquid moves further per degree → greater sensitivity.`},
+  {id:161,domain:"C",tag:"Heat",q:"In liquids, particles:",opts:["Are fixed in position","Are close together but can move past each other","Are very far apart","Do not move at all"],ans:1,solution:`Liquid particles are close but can slide past each other.`},
+  {id:162,domain:"C",tag:"Heat",q:"In gases, particles:",opts:["Are closely packed","Vibrate about fixed positions","Are far apart and move randomly at high speed","Are stationary"],ans:2,solution:`Gas particles are far apart and move randomly at high speed.`},
+  {id:163,domain:"C",tag:"Heat",q:"The density of an irregularly shaped solid can be found using ______ to find volume:",opts:["A ruler","Water displacement method","A thermometer","A spring balance"],ans:1,solution:`Water displacement: submerge and measure displaced water volume.`},
+  {id:164,domain:"C",tag:"Heat",q:"Which state of matter has a definite shape and definite volume?",opts:["Solid","Liquid","Gas","Plasma"],ans:0,solution:`Solids have definite shape and definite volume.`},
+  {id:165,domain:"C",tag:"Heat",q:"A liquid-in-glass thermometer uses the principle of:",opts:["Change of resistance","Thermoelectric effect","Thermal expansion of liquid","Nuclear reaction"],ans:2,solution:`Uses thermal expansion of liquid to measure temperature.`},
+  {id:166,domain:"E",tag:"Magnetism",q:"Like magnetic poles:",opts:["Attract each other","Repel each other","Have no effect","Cancel each other"],ans:1,solution:`Like poles (N-N or S-S) repel each other.`},
+  {id:167,domain:"E",tag:"Magnetism",q:"Induced magnetism occurs when:",opts:["A magnet is heated","A magnetic material is placed near a magnet","A magnet is broken","Current flows through a wire"],ans:1,solution:`Induced magnetism: material becomes magnetized near a magnet.`},
+  {id:168,domain:"E",tag:"Magnetism",q:"Which of the following is a magnetic material?",opts:["Copper","Plastic","Iron","Wood"],ans:2,solution:`Iron is ferromagnetic. Copper, plastic, and wood are non-magnetic.`},
+  {id:169,domain:"E",tag:"Magnetism",q:"A temporary magnet:",opts:["Retains magnetism permanently","Loses magnetism when magnetizing influence is removed","Cannot be magnetized","Is always natural"],ans:1,solution:`Temporary magnets lose magnetism when influence is removed.`},
+  {id:170,domain:"E",tag:"Magnetism",q:"A magnetic field is defined as a region in which:",opts:["An electric charge is stationary","A magnetic pole experiences a force","Light is bent","Sound travels faster"],ans:1,solution:`Magnetic field = region where a magnetic pole experiences a force.`},
+  {id:171,domain:"E",tag:"Magnetism",q:"The direction of magnetic field at a point is the direction of force on:",opts:["A South pole","An electron","A North pole","A proton"],ans:2,solution:`Direction = force on a North pole placed there.`},
+  {id:172,domain:"E",tag:"Magnetism",q:"Closer magnetic field lines indicate:",opts:["Weaker field","Stronger field","No field","Uniform field"],ans:1,solution:`Closer lines = stronger field.`},
+  {id:173,domain:"E",tag:"Magnetism",q:"Magnetic field lines:",opts:["Intersect each other","Never intersect each other","Are always straight","Are always parallel"],ans:1,solution:`Magnetic field lines never cross.`},
+  {id:174,domain:"E",tag:"Magnetism",q:"Magnetic field lines around a bar magnet go from:",opts:["South to North outside the magnet","North to South outside the magnet","East to West","In no particular direction"],ans:1,solution:`Outside: North to South.`},
+  {id:175,domain:"E",tag:"Magnetism",q:"Electromagnets are used in:",opts:["Electric bells","Wooden furniture","Plastic toys without circuits","Glass blowing"],ans:0,solution:`Electromagnets: electric bells, relays, cranes.`},
+  {id:176,domain:"E",tag:"Magnetism",q:"A material can be magnetized by:",opts:["Stroking with a magnet","Heating above Curie temperature","Placing in vacuum","Freezing"],ans:0,solution:`Stroking aligns domains → magnetization.`},
+  {id:177,domain:"E",tag:"Magnetism",q:"A material can be demagnetized by:",opts:["Stroking with another magnet","Heating, hammering, or using AC in a solenoid","Placing near a permanent magnet","Keeping it in the dark"],ans:1,solution:`Heating, hammering, or AC in solenoid → demagnetization.`},
+  {id:178,domain:"E",tag:"Magnetism",q:"Ferromagnetic materials are:",opts:["Weakly attracted by magnets","Repelled by magnets","Strongly attracted by magnets","Not affected by magnets"],ans:2,solution:`Ferromagnetic (iron, cobalt, nickel) = strongly attracted.`},
+  {id:179,domain:"E",tag:"Magnetism",q:"Paramagnetic materials are:",opts:["Strongly attracted","Weakly attracted","Strongly repelled","Unaffected"],ans:1,solution:`Paramagnetic = weakly attracted.`},
+  {id:180,domain:"E",tag:"Magnetism",q:"Diamagnetic materials are:",opts:["Strongly attracted","Weakly repelled","Strongly repelled","Unaffected"],ans:1,solution:`Diamagnetic = weakly repelled.`},
+  {id:181,domain:"E",tag:"Magnetism",q:"The Earth's magnetic north pole is near its geographic:",opts:["North pole","South pole","Equator","East"],ans:1,solution:`Earth's magnetic north is near the geographic south pole.`},
+  {id:182,domain:"E",tag:"Magnetism",q:"The Earth's magnetic field protects life from:",opts:["Sound waves","Cosmic radiation","Earthquakes","Floods"],ans:1,solution:`Magnetic field deflects cosmic radiation.`},
+  {id:183,domain:"E",tag:"Magnetism",q:"Birds and turtles use the Earth's magnetic field for:",opts:["Finding food","Navigation during migration","Building nests","Hunting"],ans:1,solution:`Biomagnetism used for navigation during migration.`},
+  {id:184,domain:"E",tag:"Magnetism",q:"Magnets are used in recording technology for:",opts:["Storing data on magnetic tapes and hard disks","Generating light","Producing sound only","Heating"],ans:0,solution:`Magnetic storage on tapes and hard disks.`},
+  {id:185,domain:"E",tag:"Magnetism",q:"Electronic devices should be kept away from strong magnetic fields because:",opts:["They may melt","Data stored magnetically can be damaged","They become heavier","They become larger"],ans:1,solution:`Strong fields can corrupt magnetically stored data.`},
+  {id:186,domain:"E",tag:"Magnetism",q:"Soft magnetic materials such as soft iron can be used for:",opts:["Permanent magnets","Magnetic shielding","Insulation","Heating"],ans:1,solution:`Soft iron provides magnetic shielding.`},
+  {id:187,domain:"E",tag:"Magnetism",q:"When an iron nail is inserted into a current-carrying coil, a nearby compass will:",opts:["Not deflect at all","Deflect less","Deflect more quickly and strongly","Spin randomly"],ans:2,solution:`Iron core concentrates the field → stronger deflection.`},
+  {id:188,domain:"E",tag:"Magnetism",q:"In the domain theory, an unmagnetized material has domains that are:",opts:["All aligned","Randomly oriented","Non-existent","Destroyed"],ans:1,solution:`Unmagnetized → domains randomly oriented.`},
+  {id:189,domain:"E",tag:"Magnetism",q:"When a material is magnetized, its domains become:",opts:["Randomly oriented","Aligned in one direction","Smaller","Destroyed"],ans:1,solution:`Magnetized → domains align in one direction.`},
+  {id:190,domain:"E",tag:"Magnetism",q:"A compass needle always points approximately in the:",opts:["East-West direction","North-South direction","Up-Down direction","Random direction"],ans:1,solution:`Compass aligns with Earth's field → North-South.`},
+  {id:191,domain:"F",tag:"Modern Physics",q:"The average orbital speed of a satellite is given by:",opts:["v = 2πr/T","v = πr²/T","v = rT","v = 2πT/r"],ans:0,solution:`Average orbital speed v = 2πr/T.`},
+  {id:192,domain:"F",tag:"Modern Physics",q:'In the formula v = 2πr/T, "T" represents:',opts:["Temperature","Orbital period","Time of day","Tension"],ans:1,solution:`T = orbital period (time for one complete orbit).`},
+  {id:193,domain:"F",tag:"Modern Physics",q:"If the orbital radius is doubled and the period remains the same, orbital speed:",opts:["Halves","Doubles","Remains the same","Quadruples"],ans:1,solution:`v = 2πr/T. Double r → speed doubles.`},
+  {id:194,domain:"F",tag:"Modern Physics",q:"Planetary data includes:",opts:["Orbital distance, period, density, temperature, and gravitational field strength","Only mass and volume","Only temperature","Only diameter"],ans:0,solution:`Includes orbital distance, period, density, surface temperature, and g.`},
+  {id:195,domain:"F",tag:"Modern Physics",q:"The gravitational field strength at a planet's surface depends on:",opts:["Colour","Mass and radius","Temperature only","Atmosphere only"],ans:1,solution:`g = GM/R² — depends on mass and radius.`},
+  {id:196,domain:"G",tag:"Nature of Science",q:"Physics is the study of:",opts:["Living organisms only","Matter, energy, space, time and their interactions","Only chemicals","Only the Earth"],ans:1,solution:`Physics = study of matter, energy, space, time and their interactions.`},
+  {id:197,domain:"G",tag:"Nature of Science",q:"The sub-field of physics dealing with motion under forces is:",opts:["Optics","Thermodynamics","Classical Mechanics","Nuclear Physics"],ans:2,solution:`Classical Mechanics deals with motion under forces.`},
+  {id:198,domain:"G",tag:"Nature of Science",q:"A hypothesis in physics is:",opts:["A proven fact","A testable proposed explanation","A law","An experiment"],ans:1,solution:`Hypothesis = testable proposed explanation, not yet proven.`},
+  {id:199,domain:"G",tag:"Nature of Science",q:"Falsifiability means that a scientific theory:",opts:["Must be proven true","Must make assertions that can be disproven","Is always false","Cannot be tested"],ans:1,solution:`Falsifiability: must make predictions that can be disproven.`},
+  {id:200,domain:"G",tag:"Nature of Science",q:"The terms 'science', 'technology', and 'engineering' are:",opts:["All the same thing","Different: science discovers, technology applies, engineering designs","Only related to biology","Unrelated to each other"],ans:1,solution:`Science discovers, technology applies, engineering designs solutions.`}
+];
+
+// ======================== STATE ========================
+let answered = {};
+let currentFilter = 'all';
+
+function getTagClass(domain) {
+    const map = { 'A':'tag-measurements','B1':'tag-kinematics','B2':'tag-dynamics','B3':'tag-pressure','C':'tag-heat','E':'tag-electricity','F':'tag-modern','G':'tag-nature' };
+    return map[domain] || 'tag-measurements';
+}
+
+function getFiltered() {
+    if (currentFilter === 'all') return mcqs;
+    return mcqs.filter(q => q.domain === currentFilter);
+}
+
+// ======================== RENDER ========================
+function renderQuestions(filter) {
+    const container = document.getElementById('questionsContainer');
+    container.innerHTML = '';
+    const filtered = getFiltered();
+    const info = document.getElementById('filterInfo');
+    info.textContent = filter === 'all' ? 'Showing all 200 questions' : `Showing ${filtered.length} questions — ${filtered[0]?.tag || ''}`;
+
+    filtered.forEach(q => {
+        const card = document.createElement('div');
+        card.className = 'question-card';
+        card.id = `q-${q.id}`;
+        if (answered[q.id] !== undefined) card.classList.add(answered[q.id].correct ? 'correct' : 'wrong');
+
+        const letters = ['A','B','C','D'];
+        let optionsHTML = q.opts.map((opt, i) => {
+            let extra = '';
+            if (answered[q.id] !== undefined) {
+                extra = ' disabled';
+                if (i === q.ans) extra += ' correct-option';
+                if (i === answered[q.id].selected && !answered[q.id].correct) extra += ' wrong-option';
+            }
+            return `<div class="option-btn${extra}" onclick="selectAnswer(${q.id},${i},event)" id="opt-${q.id}-${i}">
+                <span class="option-letter">${letters[i]}</span>
+                <span class="option-text">${opt}</span>
+            </div>`;
+        }).join('');
+
+        let resultHTML = '';
+        if (answered[q.id] !== undefined) {
+            const a = answered[q.id];
+            if (a.correct) {
+                resultHTML = `<div class="result-box correct-result">
+                    <span class="result-icon-big">✅</span>
+                    <div class="result-title correct-title">Correct! Well done!</div>
+                    <div class="solution-text"><strong>Solution:</strong> ${q.solution}</div>
+                </div>`;
+            } else {
+                resultHTML = `<div class="result-box wrong-result">
+                    <span class="result-icon-big">❌</span>
+                    <div class="result-title wrong-title">Incorrect — Correct answer: (${letters[q.ans]}) ${q.opts[q.ans]}</div>
+                    <div class="solution-text"><strong>Solution:</strong> ${q.solution}</div>
+                </div>`;
+            }
+        }
+
+        card.innerHTML = `
+            <div class="q-header">
+                <div class="q-number">Q${q.id}</div>
+                <div>
+                    <span class="q-domain-tag ${getTagClass(q.domain)}">${q.tag}</span>
+                    <div class="q-text">${q.q}</div>
+                </div>
+            </div>
+            <div class="options">${optionsHTML}</div>
+            ${resultHTML}
+        `;
+        container.appendChild(card);
+    });
+}
+
+// ======================== SELECT ANSWER ========================
+function selectAnswer(qId, selected, event) {
+    if (answered[qId] !== undefined) return;
+
+    const q = mcqs.find(m => m.id === qId);
+    const isCorrect = selected === q.ans;
+    answered[qId] = { selected, correct: isCorrect };
+
+    const card = document.getElementById(`q-${qId}`);
+    const letters = ['A','B','C','D'];
+
+    // Update options
+    q.opts.forEach((_, i) => {
+        const optEl = document.getElementById(`opt-${qId}-${i}`);
+        optEl.classList.add('disabled');
+        if (i === q.ans) optEl.classList.add('correct-option');
+        if (i === selected && !isCorrect) optEl.classList.add('wrong-option');
+    });
+
+    // Card state
+    if (isCorrect) {
+        card.classList.add('correct');
+        streak++;
+
+        // Sparkles
+        createSparkles(card);
+
+        // XP popup
+        const rect = card.getBoundingClientRect();
+        showXP(rect.right - 60, rect.top + 20, 10);
+
+        // Confetti on every 5th correct or streaks
+        const correctTotal = Object.values(answered).filter(a => a.correct).length;
+        if (correctTotal % 5 === 0) launchConfetti(50);
+
+        // Streak milestones
+        showStreak(streak);
+
+        // Result box
+        let resultHTML = `<div class="result-box correct-result">
+            <span class="result-icon-big">✅</span>
+            <div class="result-title correct-title">Correct! Well done! 🎉</div>
+            <div class="solution-text"><strong>Solution:</strong> ${q.solution}</div>
+        </div>`;
+        card.insertAdjacentHTML('beforeend', resultHTML);
+
+    } else {
+        card.classList.add('wrong');
+        streak = 0;
+
+        let resultHTML = `<div class="result-box wrong-result">
+            <span class="result-icon-big">❌</span>
+            <div class="result-title wrong-title">Incorrect — Correct answer: (${letters[q.ans]}) ${q.opts[q.ans]}</div>
+            <div class="solution-text"><strong>Solution:</strong> ${q.solution}</div>
+        </div>`;
+        card.insertAdjacentHTML('beforeend', resultHTML);
+    }
+
+    updateStats();
+}
+
+// ======================== STATS ========================
+function updateStats() {
+    const total = Object.keys(answered).length;
+    const correct = Object.values(answered).filter(a => a.correct).length;
+    const wrong = total - correct;
+    const percent = total > 0 ? Math.round((correct / total) * 100) : 0;
+
+    document.getElementById('correctCount').textContent = correct;
+    document.getElementById('wrongCount').textContent = wrong;
+    document.getElementById('attemptedCount').textContent = total;
+    document.getElementById('scorePercent').textContent = percent;
+
+    const pp = Math.round((total / 200) * 100);
+    document.getElementById('progressFill').style.width = pp + '%';
+    document.getElementById('progressLabel').textContent = `${total} of 200 answered`;
+    document.getElementById('progressPercent').textContent = pp + '%';
+}
+
+// ======================== DOMAIN FILTER ========================
+function filterDomain(domain, btn) {
+    currentFilter = domain;
+    document.querySelectorAll('.domain-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderQuestions(domain);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ======================== CONTROLS ========================
+function resetAll() {
+    if (Object.keys(answered).length === 0 || confirm('Reset all answers? This cannot be undone.')) {
+        answered = {};
+        streak = 0;
+        updateStats();
+        renderQuestions(currentFilter);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+}
+
+function showScore() {
+    const total = Object.keys(answered).length;
+    const correct = Object.values(answered).filter(a => a.correct).length;
+    const percent = total > 0 ? Math.round((correct / total) * 100) : 0;
+
+    let emoji, label, barColor;
+    if (total === 0) { emoji = '📝'; label = 'Start answering questions!'; barColor = 'var(--primary)'; }
+    else if (percent >= 90) { emoji = '🏆'; label = 'Outstanding! You\'re a physics genius!'; barColor = 'var(--gold)'; launchConfetti(100); }
+    else if (percent >= 70) { emoji = '🌟'; label = 'Great job! Keep pushing!'; barColor = 'var(--success)'; }
+    else if (percent >= 50) { emoji = '💪'; label = 'Good effort! Review the wrong ones.'; barColor = 'var(--cyan)'; }
+    else { emoji = '📚'; label = 'Keep studying! You\'ll improve!'; barColor = 'var(--error)'; }
+
+    document.getElementById('modalEmoji').textContent = emoji;
+    document.getElementById('modalScore').textContent = `${correct}/${total}`;
+    document.getElementById('modalLabel').textContent = `${percent}% — ${label}`;
+    
+    const bar = document.getElementById('modalBarFill');
+    bar.style.background = `linear-gradient(90deg, ${barColor}, var(--primary))`;
+    setTimeout(() => { bar.style.width = percent + '%'; }, 100);
+
+    document.getElementById('scoreModal').classList.add('show');
+}
+
+function closeModal() {
+    document.getElementById('modalBarFill').style.width = '0%';
+    document.getElementById('scoreModal').classList.remove('show');
+}
+
+function showUnanswered() {
+    const filtered = getFiltered();
+    const unanswered = filtered.find(q => answered[q.id] === undefined);
+    if (unanswered) {
+        const el = document.getElementById(`q-${unanswered.id}`);
+        if (el) {
+            el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            el.style.boxShadow = '0 0 0 3px var(--primary), 0 0 30px var(--primary-glow)';
+            setTimeout(() => { el.style.boxShadow = ''; }, 2500);
+        }
+    } else {
+        alert('🎉 All questions in this section answered!');
+    }
+}
+
+// ======================== SCROLL ========================
+window.addEventListener('scroll', () => {
+    document.getElementById('backToTop').classList.toggle('visible', window.scrollY > 500);
+});
+
+// ======================== INIT ========================
+renderQuestions('all');
+</script>
+</body>
+</html>
